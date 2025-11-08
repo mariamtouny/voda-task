@@ -1,0 +1,31 @@
+<ng-container *ngIf="selected as f">
+  <mat-card class="wc" [attr.data-scheme]="scheme(f)">
+    <div class="wc__header">
+      <div class="city">{{ city.city }}</div>
+      <div class="date" [class.today]="f.date === today">{{ f.date }}</div>
+    </div>
+
+    <div class="wc__hero">
+      <app-weather-icon [cond]="condOf(f)"></app-weather-icon>
+      <div class="temp">{{ temp(f) }}</div>
+    </div>
+
+    <div class="wc__meta">
+      <mat-icon fontIcon="water_drop"></mat-icon>
+      <div class="pill" matTooltip="Relative humidity"> {{ f.humidity }}%</div>
+      <div class="pill">{{ unit === 'C' ? 'Celsius' : 'Fahrenheit' }}</div>
+      <div class="pill">{{ condOf(f) | titlecase }}</div>
+    </div>
+
+    <div class="wc__week">
+      <div
+        *ngFor="let d of city.forecast"
+        class="chip"
+        [class.dim]="d.date !== f.date"
+        [attr.data-scheme]="scheme(d)">
+        <span class="w-date">{{ d.date.slice(5) }}</span>
+        <span class="w-temp">{{ unit === 'C' ? d.temperatureCelsius : d.temperatureFahrenheit }}°</span>
+      </div>
+    </div>
+  </mat-card>
+</ng-container>

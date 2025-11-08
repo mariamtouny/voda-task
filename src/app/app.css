@@ -1,0 +1,78 @@
+:root {
+  --bg-color-light: #f5f7fb;
+  --bg-color-dark: #121212;
+  --card-bg-light: #ffffff;
+  --card-bg-dark: #1e1e1e;
+  --text-light: #2c3e50;
+  --text-dark: #f1f1f1;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 24px;
+  font-weight: 600;
+}
+
+.title {
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+
+.toolbar-controls {
+  display: flex;
+  align-items: center;
+}
+
+.toolbar-spacing {
+  height: 24px; 
+}
+
+.controls {
+  display: flex;
+  justify-content: flex-end; 
+  align-items: center;
+  gap: 16px;
+  padding: 16px 32px;
+  background-color: var(--card-bg-light, #ffffff);
+  border-radius: 12px;
+  margin-bottom: 24px;
+  transition: background-color 0.3s ease;
+}
+
+.right-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+body.dark-theme .controls {
+  background-color: var(--card-bg-dark, #1e1e1e);
+}
+
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--bg-color-light);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  color: var(--text-light);
+  margin: 0;
+  height: 100%;
+}
+
+body.dark-theme {
+  background-color: var(--bg-color-dark);
+  color: var(--text-dark);
+}
+
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.dashboard-container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: auto;
+}

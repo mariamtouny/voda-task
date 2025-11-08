@@ -1,0 +1,7 @@
+<mat-form-field appearance="outline" class="search-field">
+  <mat-label>Search City</mat-label>
+  <input matInput [(ngModel)]="query" (keyup.enter)="onSearch()" />
+  <button mat-icon-button matSuffix (click)="onSearch()">
+    <mat-icon>search</mat-icon>
+  </button>
+</mat-form-field>

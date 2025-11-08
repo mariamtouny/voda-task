@@ -1,0 +1,24 @@
+<mat-toolbar color="primary" class="toolbar">
+  <span class="title">Global Weather Dashboard</span>
+  <span class="spacer"></span>
+
+  <mat-slide-toggle color="accent" (change)="toggleTheme()">
+    {{ isDark ? '🌙 Dark' : '☀️ Light' }}
+  </mat-slide-toggle>
+</mat-toolbar>
+
+<div class="toolbar-spacing"></div>
+
+<div class="controls mat-elevation-z2">
+  <div class="right-controls">
+    <app-search (searchEvent)="onSearch($event)"></app-search>
+    <app-date-filter (dateChange)="onDateChange($event)"></app-date-filter>
+    <app-unit-toggle (unitChange)="onUnitChange($event)"></app-unit-toggle>
+  </div>
+</div>
+
+<app-list
+  [cities]="filteredCities"
+  [unit]="unit"
+  [selectedDate]="selectedDate">
+</app-list>

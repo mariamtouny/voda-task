@@ -1,0 +1,8 @@
+<div class="list">
+   <app-weather-card
+    *ngFor="let c of uniqueCities; trackBy: trackById"
+    [city]="c"
+    [unit]="unit"
+    [selectedDate]="selectedDate">
+  </app-weather-card>
+</div>
